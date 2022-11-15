@@ -128,13 +128,37 @@ crypt.sha.blake2b_256(message, key, salt)  -- BLAKE2b with digest_size_in_bytes 
 crypt.sha.blake2b_384(message, key, salt)  -- BLAKE2b with digest_size_in_bytes = 48
 ```
 
+### BLAKE2b-512
+```lua
+crypt.sha.blake2b_512(message, key, salt)  -- BLAKE2b with digest_size_in_bytes = 64 (default size)
+```
 
-BLAKE2b-512    - sha.blake2b_512(message, key, salt)  -- BLAKE2b with digest_size_in_bytes = 64 (default size)
--- BLAKE2s synonyms for shortened digest:
-BLAKE2s-128    - sha.blake2s_128(message, key, salt)  -- BLAKE2s with digest_size_in_bytes = 16
-BLAKE2s-160    - sha.blake2s_160(message, key, salt)  -- BLAKE2s with digest_size_in_bytes = 20
-BLAKE2s-224    - sha.blake2s_224(message, key, salt)  -- BLAKE2s with digest_size_in_bytes = 28
-BLAKE2s-256    - sha.blake2s_256(message, key, salt)  -- BLAKE2s with digest_size_in_bytes = 32 (default size)
--- BLAKE3
-BLAKE3         - sha.blake3(message, key, digest_size_in_bytes)
-BLAKE3_KDF     - sha.blake3_derive_key(key_material, context_string, derived_key_size_in_bytes)
+### BLAKE2s-128
+```lua
+crypt.sha.blake2s_128(message, key, salt)  -- BLAKE2s with digest_size_in_bytes = 16
+```
+
+### BLAKE2s-160
+```lua
+crypt.sha.blake2s_160(message, key, salt)  -- BLAKE2s with digest_size_in_bytes = 20
+```
+
+### BLAKE2s-224
+```lua
+crypt.sha.blake2s_224(message, key, salt)  -- BLAKE2s with digest_size_in_bytes = 28
+```
+
+### BLAKE2s-256
+```lua
+crypt.sha.blake2s_256(message, key, salt)  -- BLAKE2s with digest_size_in_bytes = 32 (default size)
+```
+
+### BLAKE3
+```lua
+crypt.sha.blake3(message, key, digest_size_in_bytes)
+```
+
+### BLAKE3_KDF
+```lua
+crypt.sha.blake3_derive_key(key_material, context_string, derived_key_size_in_bytes)
+```
