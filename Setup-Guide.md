@@ -52,7 +52,7 @@ end)
 
 -- Generate an md5 hash
 RegisterCommand("md5", function(source, args, rawCommand)
-    print(crypt.md5(args[1]))
+    print(crypt.sha.md5(args[1]))
 end)
 
 -- Generate an sha1 hash
