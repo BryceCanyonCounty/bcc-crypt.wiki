@@ -1,5 +1,7 @@
 ## What is it?
 
+This is a library for zlib compression thanks to LibDeflate.
+
 LibDeflate is pure Lua compressor and decompressor with high compression ratio, which compresses almost as good as [zlib](https://github.com/madler/zlib).
 
 This the following compression formats:
