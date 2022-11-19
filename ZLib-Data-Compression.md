@@ -7,28 +7,30 @@ This the following compression formats:
 - zlib, as defined by the specification [RFC1950](https://tools.ietf.org/html/rfc1950). zlib format uses DEFLATE formats to compress data and adds several bytes as headers and checksum.
 
 ## How to use
+
+### Compress and Decompress
 ```lua
 
-local example_input = "12123123412345123456123456712345678123456789"
+local example_input = "Hello World"
 
 --- Compress using raw deflate format
-local compress_deflate = LibDeflate:CompressDeflate(example_input)
+local compress_deflate = crypt.zlib:CompressDeflate(example_input)
 
--- decompress
-local decompress_deflate = LibDeflate:DecompressDeflate(compress_deflate)
+-- Decompress using raw deflate format
+local decompress_deflate = crypt.zlib:DecompressDeflate(compress_deflate)
+```
 
--- Then decompress it
-local decompress_deflate = LibDeflate:DecompressDeflate(data_decoded_WoW_addon)
+### Compress and Decompress for Printing
+> The raw deflate compressed output is not printable. EncodeForPrint will convert to a printable format, in case you want to export to the user to copy and paste. _This encoding will make the data 25% bigger._
 
-assert(decompress_deflate == example_input)
 
--- The compressed output is not printable. EncodeForPrint will convert to
--- a printable format, in case you want to export to the user to
--- copy and paste. This encoding will make the data 25% bigger.
-local printable_compressed = LibDeflate:EncodeForPrint(compress_deflate)
+```lua
+local printable_compressed = crypt.zlib:EncodeForPrint(compress_deflate)
+print(printable_compressed)
+```
 
--- DecodeForPrint to convert back.
--- DecodeForPrint will remove prefixed and trailing control or space characters
--- in the string before decode it.
-LibDeflate:DecodeForPrint(printable_compressed)
+> DecodeForPrint to convert back. DecodeForPrint will remove prefixed and trailing control or space characters in the string before decode it.
+
+```lua
+local pintable_decompressed = crypt.zlib:DecodeForPrint(printable_compressed)
 ```
